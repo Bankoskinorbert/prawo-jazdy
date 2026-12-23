@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testy na prawo jazdy – program na Windows i Android</title>
+<meta name="description" content="Oficjalne pytania ze zdjęciami i filmami, próbny egzamin i proste wyjaśnienie do każdego pytania kategorii B. Działa bez internetu. 3 dni za darmo, bez kodu.">
+<meta property="og:title" content="Testy na prawo jazdy, które tłumaczą, dlaczego">
+<meta property="og:description" content="Pytania ze zdjęciami i filmami, próbny egzamin i proste wyjaśnienia. 3 dni za darmo.">
+<meta property="og:image" content="https://bankoskinorbert.github.io/prawo-jazdy/film-nauka.jpg">
+<meta property="og:locale" content="pl_PL">
+<link rel="icon" href="ikona.png">
+<style>
+@font-face{font-family:Overpass;src:url(czcionki/overpass-1.woff2);font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:Overpass;src:url(czcionki/overpass-2.woff2);font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+:root{color-scheme:light;--b:#1747a6;--bd:#0f3179;--y:#ffcd00;--ink:#14203a;--mist:#e9effb;--ok:#1d7a3e;--zle:#b3261e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Overpass,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p,ol{margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:800;text-wrap:balance}
+h3{font-size:21px;line-height:1.25;font-weight:700}
+.w{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.w>*{max-width:1180px;margin-inline:auto}
+.blue{background:var(--b);color:#fff}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-bottom:clamp(24px,4vw,52px)!important}
+nav b{margin-right:auto;font-size:19px}
+nav a{padding:10px 0;text-underline-offset:4px}
+.hero{padding-top:14px}
+.hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,4vw,60px);align-items:center}
+.lead{font-size:20px;line-height:1.45;margin:20px 0 28px;max-width:34em}
+.off{margin:-8px 0 28px;padding:14px 18px;border:2px solid #fff;border-radius:8px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:8px;background:var(--y);color:#14203a;font-weight:700;text-decoration:none;border:2px solid var(--y)}
+.btn:hover{background:#ffe066;border-color:#ffe066}
+.btn.o{background:none;color:#fff;border-color:#fff}.btn.o:hover{background:#fff;color:var(--b)}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.small{font-size:15px;margin-top:16px}
+.quiz{background:#fff;color:var(--ink);border-radius:14px;overflow:hidden}
+.quiz img{width:100%}
+.quiz>div{padding:20px 22px 24px}
+.quiz .ans.abc{flex-direction:column}.quiz .ans.abc button{font-size:16px;font-weight:600;text-align:left;padding:10px 16px}
+.quiz .dalej{margin-top:16px;background:var(--y);color:var(--ink);width:100%}.quiz .dalej:hover{background:#ffe066}
+.quiz button:disabled{cursor:default}.quiz button:disabled:not(.ok,.zle){background:#5b6d94}
+.quiz .ans{display:flex;gap:12px;margin-top:14px}
+.quiz button{flex:1;min-height:50px;border:0;border-radius:8px;background:var(--b);color:#fff;font:700 18px Overpass,"Segoe UI",sans-serif;cursor:pointer}
+.quiz button:hover{background:var(--bd)}
+.quiz button.ok{background:var(--ok)}.quiz button.zle{background:var(--zle)}
+.quiz button:focus-visible{outline-color:var(--ink)}
+#wyj{margin-top:16px}
+#wyj p+p{margin-top:8px}
+#wyj small{display:block;margin-top:8px;font-size:14px;color:#4c5872}
+.row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(32px,5vw,64px)!important}
+.row:nth-child(odd) video{order:2}
+.row:nth-child(odd){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.row img{border:1px solid #c5cfe4;border-radius:10px}
+.row p{margin-top:12px}
+.mist{background:var(--mist)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:start}
+.row video{width:100%;height:auto;aspect-ratio:16/9;display:block;border:1px solid #c5cfe4;border-radius:10px;background:#fff}
+.nr{font-size:15px;color:#4c5872;margin-bottom:4px}
+.quiz>#obraz{padding:0}
+#obraz>*{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ex article{background:#fff;border-radius:12px;overflow:hidden;padding-bottom:22px}
+.ex article>:not(img){margin:14px 20px 0}
+.ex .odp{display:inline-block;background:var(--ok);color:#fff;font-weight:700;padding:4px 18px;border-radius:6px}
+.ex small{display:block;font-size:14px;color:#4c5872}
+.price{list-style:none;padding:0;margin-top:26px}
+.price li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 18px;border-bottom:1px solid #b9c6e2;font-size:19px}
+.price strong{flex:none;font-size:28px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price .top{background:var(--y);border:0;border-radius:8px;padding-block:20px}
+.price .top strong{font-size:38px}
+.how{padding-left:1.3em;margin-top:20px}.how li{padding:6px 0 6px 4px}
+.tel{display:inline-block;padding:6px 0;font-size:28px;font-weight:800;color:var(--b)}
+.inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,60px);margin-top:28px!important}
+.inst .btn{margin-top:18px}
+details{border-top:1px solid #c5cfe4;padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:19px;padding:14px 0}
+details p{padding-bottom:16px;max-width:42em}
+.faq{margin-top:22px!important}
+footer .g{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center}
+footer img{width:92px;background:#fff;border-radius:10px;padding:10px}
+footer p{max-width:36em}
+@media(max-width:800px){.hero .g,.row,.row:nth-child(odd),.two,.inst{grid-template-columns:minmax(0,1fr)}.row:nth-child(odd) video{order:0}.ex{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){nav b{width:100%}.btns .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="w blue hero">
+<nav aria-label="Menu"><b>Bańkoski Systems &amp; Co</b><a href="#filmy">Filmy</a><a href="#wyjasnienia">Wyjaśnienia</a><a href="#cennik">Cennik</a><a href="#instalacja">Instalacja</a><a href="#kontakt">Kontakt</a></nav>
+<div class="g">
+<div>
+<h1>Testy na prawo jazdy, które tłumaczą, dlaczego</h1>
+<p class="lead">Pytania publikowane przez ministerstwo, ze zdjęciami i filmami. Do każdego pytania kategorii B jest krótkie wyjaśnienie prostym językiem.</p>
+<p class="off"><b>Działa bez internetu.</b> Raz pobierasz materiały i uczysz się w autobusie, na działce czy w podróży.</p>
+<div class="btns"><a class="btn" href="https://github.com/Bankoskinorbert/prawo-jazdy/releases/download/v1.0.9-proba/PrawoJazdy-Proba-Windows.zip">Wypróbuj na Windows</a><a class="btn o" href="https://github.com/Bankoskinorbert/prawo-jazdy/releases/download/v1.0.9-proba/PrawoJazdy-Proba.apk">Wypróbuj na Androidzie</a></div>
+<p class="small">3 dni za darmo, bez kodu i bez podawania danych karty.</p>
+</div>
+<div class="quiz" id="quiz">
+<div id="obraz"><img src="media/352.webp" width="960" height="540" alt="Zdjęcie do pytania egzaminacyjnego"></div>
+<div><p class="nr" id="nr">Spróbuj sam: pytanie 1 z 5</p><h3 id="tresc">Czy na jezdni oznaczonej tym znakiem wolno Ci zawrócić?</h3>
+<div class="ans" id="odp"></div>
+<div id="wyj" aria-live="polite"></div></div>
+</div>
+</div>
+</header>
+<main>
+<section class="w" id="filmy">
+<h2>Zobacz program w działaniu</h2>
+<div class="row"><video controls muted playsinline preload="none" width="1280" height="720" poster="film-egzamin.jpg" src="film-egzamin.mp4" aria-label="Film: próbny egzamin w programie"></video><div><h3>Próbny egzamin podobny do tego w WORD</h3><p>Podobny układ ekranu, ten sam czas i punkty: 74 do zdobycia, 68 potrzebne do zdania.</p><ol class="how"><li>Wybierasz kategorię i klikasz „Egzamin”.</li><li>Oglądasz zdjęcie albo film i odpowiadasz na czas.</li><li>Na końcu dostajesz wynik i przeglądasz swoje błędy.</li></ol></div></div>
+<div class="row"><video controls muted playsinline preload="none" width="1280" height="720" poster="film-nauka.jpg" src="film-nauka.mp4" aria-label="Film: tryb nauki z wyjaśnieniami"></video><div><h3>Nauka z wyjaśnieniem pod lupką</h3><p>Bez limitu czasu, po kolei albo losowo. Trudne pytania odkładasz na osobną listę.</p><ol class="how"><li>Odpowiadasz albo klikasz „Pokaż odpowiedź”.</li><li>Klikasz lupkę i czytasz wyjaśnienie dużym tekstem.</li><li>Przechodzisz dalej, gdy już rozumiesz.</li></ol></div></div>
+</section>
+<section class="w mist" id="wyjasnienia">
+<h2>Każda odpowiedź ma swoje „dlaczego”</h2>
+<p class="lead">Tak wyglądają wyjaśnienia w programie. Ma je każde z 2135 pytań kategorii B, zawsze z przepisem na dole.</p>
+<div class="ex"><!--P-->
+<article><img src="media/1368.webp" width="960" height="540" loading="lazy" alt="Zdjęcie do pytania egzaminacyjnego"><h3>Czy możesz skorzystać z tej drogi, chcąc wjechać do myjni?</h3><p class="odp">Nie</p><p>Czerwone koło z białą kreską to zakaz wjazdu. Do myjni musisz dojechać inną drogą.</p><p><b>Zapamiętaj:</b> Czerwone koło z białą kreską = nie wjeżdżasz.</p><small>Podstawa prawna: znak B-2, § 17 ust. 1 rozporządzenia o znakach</small></article>
+<article><img src="media/3212.webp" width="960" height="540" loading="lazy" alt="Zdjęcie do pytania egzaminacyjnego"><h3>Zamierzasz skręcić w lewo. Czy masz obowiązek ustąpić pierwszeństwa pojazdowi szynowemu?</h3><p class="odp">Tak</p><p>Tramwaj jedzie prosto z naprzeciwka i przetnie Ci drogę. Zwykłe zielone światło nie daje Ci pierwszeństwa.</p><p><b>Zapamiętaj:</b> Tramwaj przecina Ci drogę = przepuszczasz.</p><small>Podstawa prawna: art. 25 ust. 1 i 2 Prawa o ruchu drogowym</small></article>
+<article><img src="media/3070.webp" width="960" height="540" loading="lazy" alt="Zdjęcie do pytania egzaminacyjnego"><h3>Czy w tej sytuacji wolno Ci wjechać na skrzyżowanie bez zatrzymania pojazdu przed widoczną linią ciągłą?</h3><p class="odp">Nie</p><p>Przy znaku STOP musisz się zatrzymać na linii. Samo zwolnienie nie wystarczy.</p><p><b>Zapamiętaj:</b> STOP = koła mają stanąć.</p><small>Podstawa prawna: § 21 ust. 1 i 2, § 89 ust. 1 rozporządzenia o znakach</small></article>
+<!--/P--></div>
+</section>
+<section class="w" id="cennik">
+<div class="two">
+<div><h2>Cennik</h2>
+<ul class="price">
+<li><span>14 dni</span><strong>12 zł</strong></li>
+<li><span>1 miesiąc</span><strong>19 zł</strong></li>
+<li class="top"><span><b>3 miesiące</b><br>na cały kurs</span><strong>35 zł</strong></li>
+<li><span>12 miesięcy</span><strong>49 zł</strong></li>
+<li><span>Szkoły jazdy: kod na 3 miesiące, przy zamówieniu od 10 kodów</span><strong>ok. 15 zł</strong></li>
+</ul>
+<p class="small">Jeden kod działa na jednym urządzeniu: komputerze albo telefonie. Czas liczy się od wpisania kodu.</p></div>
+<div id="kontakt"><h2>Jak kupić</h2>
+<ol class="how"><li>Wyślij SMS z wybranym okresem, np. „Prawo jazdy, 3 miesiące”, na numer: <a class="tel" href="sms:+48519454780">519 454 780</a></li><li>W odpowiedzi dostaniesz numer do płatności BLIK.</li><li>Po wpłacie wyślemy Ci kod SMS-em. Wpisujesz go w programie i uczysz się dalej.</li></ol>
+<h3 style="margin-top:24px">Pytania i pomoc</h3>
+<p><a class="tel" href="tel:+48519454780">519 454 780</a><br><a href="mailto:bankoskisystem@gmail.com?subject=Kod%20do%20programu%20prawo%20jazdy">bankoskisystem@gmail.com</a></p></div>
+</div>
+</section>
+<section class="w mist" id="instalacja">
+<h2>Instalacja</h2>
+<div class="inst">
+<div><h3>Windows 8.1, 10 i 11 (64-bitowy)</h3><ol class="how"><li>Kliknij pobrany plik prawym przyciskiem i wybierz „Wyodrębnij wszystkie”.</li><li>Otwórz folder i uruchom „Zainstaluj.exe”.</li><li>Gdy Windows pokaże ostrzeżenie, kliknij „Więcej informacji”, a potem „Uruchom mimo to”.</li></ol></div>
+<div><h3>Android 6 lub nowszy</h3><ol class="how"><li>Otwórz pobrany plik APK.</li><li>Zezwól na instalację z tego źródła, gdy telefon o to zapyta.</li><li>Połącz się z Wi-Fi, bo zdjęcia i filmy zajmują dużo miejsca.</li></ol></div>
+</div>
+<p style="margin-top:28px"><b>Potrzebujesz około 10 GB wolnego miejsca.</b> Zdjęcia i filmy pobierają się w tle, a ćwiczyć możesz od razu.</p>
+<p style="margin-top:8px">Masz już kod? Pobierz pełną wersję: <a href="https://github.com/Bankoskinorbert/prawo-jazdy/releases/latest/download/PrawoJazdy-Windows.zip">Windows</a> lub <a href="https://github.com/Bankoskinorbert/prawo-jazdy/releases/latest/download/PrawoJazdy.apk">Android</a>.</p>
+<div class="faq">
+<details open><summary>Czy program działa bez internetu?</summary><p>Tak. Internet jest potrzebny na początku: do pobrania programu, zdjęć i filmów oraz do wpisania kodu. Potem uczysz się i zdajesz próbne egzaminy bez internetu, na komputerze i na telefonie. Gdy się połączysz, program sam sprawdzi nowe pytania i poprawki.</p></details>
+<details><summary>Czy są inne kategorie niż B?</summary><p>Tak: AM, A1, A2, A, B1, C1, C, D1, D, T i PT. Wyjaśnienia do wszystkich pytań ma na razie kategoria B.</p></details>
+<details><summary>Czy program działa na iPhonie?</summary><p>Nie. Jest wersja na Windows i na telefony z Androidem.</p></details>
+<details><summary>Czy to oficjalny program WORD?</summary><p>Nie. To nieoficjalny symulator, niezwiązany z WORD, PWPW ani ministerstwem. Pytania pochodzą ze zbioru publikowanego przez Ministerstwo Infrastruktury.</p></details>
+</div>
+</section>
+</main>
+<footer class="w blue"><div class="g"><img src="logo.svg" width="92" height="152" alt="Logo Bańkoski Systems &amp; Co"><p><b>Bańkoski Systems &amp; Co</b><br><a href="tel:+48519454780">519 454 780</a><br><a href="mailto:bankoskisystem@gmail.com">bankoskisystem@gmail.com</a></p><p>Symulator nieoficjalny. Nie jest programem WORD ani PWPW.</p></div></footer>
+<script src="pytania.js"></script>
+<script>
+{const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+let n=0,pkt=0;
+const start=()=>{const p=PYTANIA[n];
+ let o;if(p.film){o=el('video');o.src='media/'+p.id+'.mp4';o.poster='media/'+p.id+'.webp';o.muted=o.controls=o.playsInline=true;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)o.autoplay=true}else{o=el('img');o.src='media/'+p.id+'.webp';o.alt='Zdjęcie do pytania egzaminacyjnego'}
+ $('obraz').replaceChildren(o);$('nr').textContent='Spróbuj sam: pytanie '+(n+1)+' z '+PYTANIA.length+(p.film?' (film)':'');$('tresc').textContent=p.q;$('wyj').replaceChildren();
+ const wybor=p.odp?p.odp.map((t,i)=>['ABC'[i],'ABC'[i]+'. '+t]):[['T','Tak'],['N','Nie']];
+ $('odp').className='ans'+(p.odp?' abc':'');
+ $('odp').replaceChildren(...wybor.map(([k,t])=>{const b=el('button',t);b.type='button';b.dataset.k=k;b.onclick=()=>odp(p,k);return b}))};
+const odp=(p,k)=>{const dobrze=k===p.ok;pkt+=dobrze;
+ for(const b of $('odp').children){b.disabled=true;if(b.dataset.k===p.ok)b.className='ok';else if(b.dataset.k===k)b.className='zle'}
+ const a=el('p');a.append(el('b',dobrze?'Dobrze! ':'Niestety nie. '),p.t);const z=el('p');z.append(el('b','Zapamiętaj: '),p.z);
+ const d=el('button',n<PYTANIA.length-1?'Następne pytanie':'Zobacz wynik','dalej');d.type='button';d.onclick=()=>{if(++n<PYTANIA.length)start();else koniec()};
+ $('wyj').replaceChildren(a,z,el('small','Podstawa prawna: '+p.p),d)};
+const koniec=()=>{$('nr').textContent='Koniec próbki';$('tresc').textContent='Twój wynik: '+pkt+' z '+PYTANIA.length;$('odp').replaceChildren();
+ const d=el('button','Jeszcze raz','dalej');d.type='button';d.onclick=()=>{n=pkt=0;start()};$('wyj').replaceChildren(el('p','W programie czeka 2135 pytań kategorii B. Możesz go wypróbować przez 3 dni za darmo.'),d)};
+start()}
+</script>
+</body>
+</html>
