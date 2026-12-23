@@ -4,7 +4,7 @@ Nieoficjalny program do nauki i próbnych egzaminów teoretycznych na prawo jazd
 
 ## Pobieranie
 
-- **Windows 10/11:** [PrawoJazdy-Windows.zip](https://github.com/Bankoskinorbert/prawo-jazdy/releases/latest/download/PrawoJazdy-Windows.zip)
+- **Windows 8.1, 10 i 11 (64-bitowy):** [PrawoJazdy-Windows.zip](https://github.com/Bankoskinorbert/prawo-jazdy/releases/latest/download/PrawoJazdy-Windows.zip)
 - **Android 6 lub nowszy:** [PrawoJazdy.apk](https://github.com/Bankoskinorbert/prawo-jazdy/releases/latest/download/PrawoJazdy.apk)
 
 ## Instalacja na Windows
